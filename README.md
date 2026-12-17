@@ -57,3 +57,7 @@ content: |
   {%- set e = device_entities(k.id) | select('is_state_attr', 'data', day.isoformat()) | first | default('') %} {{ b }}{{ states(e) if e else 'brak danych' }}{{ b }} |{% endfor %}
   {% endfor %}
 ```
+
+## Licencja
+
+[MIT](LICENSE)
