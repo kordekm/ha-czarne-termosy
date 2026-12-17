@@ -3,10 +3,10 @@
   "name": "czarneTermosy",
   "codeowners": ["@kordekm"],
   "config_flow": true,
-  "documentation": "https://github.com/kordekm/czarneTermosy",
+  "documentation": "https://github.com/kordekm/ha-czarne-termosy",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/kordekm/czarneTermosy/issues",
+  "issue_tracker": "https://github.com/kordekm/ha-czarne-termosy/issues",
   "requirements": [],
   "version": "0.1.0"
 }
