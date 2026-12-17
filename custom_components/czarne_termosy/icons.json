@@ -1,0 +1,13 @@
+{
+  "entity": {
+    "sensor": {
+      "dzis": { "default": "mdi:silverware-fork-knife" },
+      "jutro": { "default": "mdi:silverware-fork-knife" },
+      "poniedzialek": { "default": "mdi:food" },
+      "wtorek": { "default": "mdi:food" },
+      "sroda": { "default": "mdi:food" },
+      "czwartek": { "default": "mdi:food" },
+      "piatek": { "default": "mdi:food" }
+    }
+  }
+}

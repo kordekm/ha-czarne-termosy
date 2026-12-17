@@ -1,0 +1,12 @@
+{
+  "domain": "czarne_termosy",
+  "name": "czarneTermosy",
+  "codeowners": ["@kordekm"],
+  "config_flow": true,
+  "documentation": "https://github.com/kordekm/czarneTermosy",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/kordekm/czarneTermosy/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

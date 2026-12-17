@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Czarne Termosy",
+        "description": "Zaloguj się tym samym kontem rodzica, którego używasz w serwisie.",
+        "data": {
+          "email": "E-mail",
+          "password": "Hasło",
+          "base_url": "Adres serwisu"
+        },
+        "data_description": {
+          "email": "Adres e-mail konta rodzica.",
+          "password": "Hasło do konta rodzica.",
+          "base_url": "Zmień tylko wtedy, gdy korzystasz z innej instancji, np. testowej."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zaloguj się ponownie",
+        "description": "Serwis odrzucił zapisane hasło konta {email}. Podaj aktualne.",
+        "data": {
+          "password": "Hasło"
+        },
+        "data_description": {
+          "password": "Aktualne hasło do konta rodzica."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć z serwisem.",
+      "invalid_auth": "Serwis odrzucił logowanie. Sprawdź e-mail i hasło oraz to, czy konto jest aktywne.",
+      "invalid_url": "Podaj adres zaczynający się od https://.",
+      "rate_limited": "Za dużo prób logowania. Odczekaj 15 minut i spróbuj ponownie."
+    },
+    "abort": {
+      "already_configured": "To konto jest już dodane.",
+      "reauth_successful": "Zalogowano ponownie.",
+      "unique_id_mismatch": "To hasło należy do innego konta."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dzis": { "name": "Dziś" },
+      "jutro": { "name": "Jutro" },
+      "poniedzialek": { "name": "Poniedziałek" },
+      "wtorek": { "name": "Wtorek" },
+      "sroda": { "name": "Środa" },
+      "czwartek": { "name": "Czwartek" },
+      "piatek": { "name": "Piątek" }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Czarne Termosy",
+        "description": "Sign in with the parent account you use in the service.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "base_url": "Service address"
+        },
+        "data_description": {
+          "email": "Email address of the parent account.",
+          "password": "Password of the parent account.",
+          "base_url": "Change it only if you use another instance, such as a test one."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The service rejected the saved password for {email}. Enter the current one.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Current password of the parent account."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the service.",
+      "invalid_auth": "The service rejected the sign-in. Check the email and password, and that the account is active.",
+      "invalid_url": "Enter an address that starts with https://.",
+      "rate_limited": "Too many sign-in attempts. Wait 15 minutes and try again."
+    },
+    "abort": {
+      "already_configured": "This account is already added.",
+      "reauth_successful": "Signed in again.",
+      "unique_id_mismatch": "This password belongs to another account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "dzis": { "name": "Today" },
+      "jutro": { "name": "Tomorrow" },
+      "poniedzialek": { "name": "Monday" },
+      "wtorek": { "name": "Tuesday" },
+      "sroda": { "name": "Wednesday" },
+      "czwartek": { "name": "Thursday" },
+      "piatek": { "name": "Friday" }
+    }
+  }
+}
