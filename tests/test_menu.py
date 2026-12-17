@@ -7,6 +7,7 @@ from custom_components.czarne_termosy.menu import (
     describe_day,
     parse_kids,
     parse_week,
+    summarize_day,
 )
 
 from .conftest import kid, service
@@ -28,7 +29,9 @@ def test_ordered_meals_are_joined() -> None:
         service("afternoon_snack", "available", "Kisiel"),
     )
     assert describe_day(services) == "Śniadanie: Owsianka • Obiad: Zupa, Ryba"
+    assert summarize_day(services) == "Zamówione: śniadanie, obiad"
     attributes = day_attributes(DAY, services)
+    assert attributes["opis"] == describe_day(services)
     assert attributes["status"] == "zamówione"
     assert len(attributes["posilki"]) == 2
     assert attributes["jadlospis"][2] == {
@@ -52,14 +55,20 @@ def test_missing_menu_order_and_day() -> None:
     assert describe_day(_day(service("lunch", "unavailable", "Zupa"))) == (
         "Brak zamówienia"
     )
-    assert describe_day(()) == "Brak posiłków"
+    assert describe_day(()) == summarize_day(()) == "Brak posiłków"
+    assert summarize_day(_day(service("lunch", "ordered", "Zupa"))) == (
+        "Obiad zamówiony"
+    )
+    assert summarize_day(_day(service("breakfast", "ordered"))) == (
+        "Śniadanie zamówione, brak jadłospisu"
+    )
 
 
 def test_state_fits_home_assistant_limit() -> None:
     """HA odrzuca stany dłuższe niż 255 znaków."""
-    text = describe_day(_day(service("lunch", "ordered", "Bardzo długa nazwa" * 30)))
-    assert len(text) <= 255
-    assert text.endswith("…")
+    services = _day(service("nieznany" * 50, "ordered", "Zupa" * 100))
+    assert len(summarize_day(services)) == 255
+    assert len(describe_day(services)) > 255
 
 
 def test_unknown_values_do_not_break_parsing() -> None:

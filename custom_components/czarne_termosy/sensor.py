@@ -19,7 +19,7 @@ from .coordinator import (
     CzarneTermosyCoordinator,
     monday_of,
 )
-from .menu import Kid, Service, day_attributes, describe_day
+from .menu import Kid, Service, day_attributes, summarize_day
 
 PARALLEL_UPDATES = 0
 
@@ -91,7 +91,7 @@ class MealSensor(CoordinatorEntity[CzarneTermosyCoordinator], SensorEntity):
     """Co dziecko je danego dnia."""
 
     _attr_has_entity_name = True
-    _unrecorded_attributes = frozenset({"posilki", "jadlospis"})
+    _unrecorded_attributes = frozenset({"opis", "posilki", "jadlospis"})
     entity_description: MealSensorDescription
 
     def __init__(
@@ -129,8 +129,8 @@ class MealSensor(CoordinatorEntity[CzarneTermosyCoordinator], SensorEntity):
 
     @property
     def native_value(self) -> str:
-        """Zamówione posiłki albo powód ich braku."""
-        return describe_day(self._services)
+        """Czy posiłek jest zamówiony."""
+        return summarize_day(self._services)
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:

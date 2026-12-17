@@ -47,6 +47,13 @@ def _state(hass: HomeAssistant, kid_id: str, key: str) -> str | None:
     return state.state if state else None
 
 
+def _opis(hass: HomeAssistant, kid_id: str, key: str) -> str:
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "sensor", DOMAIN, f"{kid_id}_{key}"
+    )
+    return hass.states.get(entity_id).attributes["opis"]
+
+
 async def test_seven_sensors_per_kid(
     hass: HomeAssistant,
     fake: FakeService,
@@ -67,12 +74,13 @@ async def test_seven_sensors_per_kid(
     assert entry.state is ConfigEntryState.LOADED
     assert len(hass.states.async_all("sensor")) == 14
     assert len(dr.async_get(hass).devices) == 2
-    assert _state(hass, "k1", "dzis") == "Obiad: Zupa, Ryba"
-    assert _state(hass, "k1", "sroda") == "Obiad: Zupa, Ryba"
-    assert _state(hass, "k1", "jutro") == "Obiad: zamówiony, brak jadłospisu"
+    assert _opis(hass, "k1", "dzis") == "Obiad: Zupa, Ryba"
+    assert _state(hass, "k1", "dzis") == "Obiad zamówiony"
+    assert _opis(hass, "k1", "sroda") == "Obiad: Zupa, Ryba"
+    assert _state(hass, "k1", "jutro") == "Obiad zamówiony, brak jadłospisu"
     assert _state(hass, "k1", "piatek") == "Brak zamówienia"
     assert _state(hass, "k1", "poniedzialek") == "Brak posiłków"
-    assert _state(hass, "k2", "dzis") == "Obiad: Krupnik"
+    assert _opis(hass, "k2", "dzis") == "Obiad: Krupnik"
     # Jedno logowanie wystarcza na wszystkie dzieci.
     assert fake.calls.count("/auth/signin") == 1
 
@@ -106,9 +114,9 @@ async def test_weekend_and_week_change(
         "2026-12-21": [service("lunch", "ordered", "Nowy")],
     }
     await _setup(hass, entry, freezer, day)
-    assert _state(hass, "k1", "dzis") == today
-    assert _state(hass, "k1", "jutro") == tomorrow
-    assert _state(hass, "k1", "poniedzialek") == monday
+    assert _opis(hass, "k1", "dzis") == today
+    assert _opis(hass, "k1", "jutro") == tomorrow
+    assert _opis(hass, "k1", "poniedzialek") == monday
 
 
 async def test_refresh_right_after_local_midnight(
@@ -127,12 +135,12 @@ async def test_refresh_right_after_local_midnight(
     freezer.move_to(datetime(2026, 12, 16, 22, 30, tzinfo=UTC))
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    assert _state(hass, "k1", "dzis") == "Obiad: Środa"
+    assert _opis(hass, "k1", "dzis") == "Obiad: Środa"
 
     freezer.move_to(datetime(2026, 12, 16, 23, 1, 0, tzinfo=UTC))
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    assert _state(hass, "k1", "dzis") == "Obiad: Czwartek"
+    assert _opis(hass, "k1", "dzis") == "Obiad: Czwartek"
 
 
 async def test_kid_added_and_removed(

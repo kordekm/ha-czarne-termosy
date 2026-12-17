@@ -23,10 +23,9 @@ SERVICE_NAMES = {
     "afternoon_snack": "Podwieczorek",
     "package": "Pakiet",
 }
-ORDERED_WITHOUT_MENU = {
-    "breakfast": "zamówione, brak jadłospisu",
-}
-ORDERED_WITHOUT_MENU_DEFAULT = "zamówiony, brak jadłospisu"
+ORDERED_FORMS = {"breakfast": "zamówione"}
+ORDERED_FORM_DEFAULT = "zamówiony"
+TEXT_WITHOUT_MENU = "brak jadłospisu"
 
 SERVICE_STATES = {
     STATE_ORDERED: "zamówione",
@@ -63,11 +62,14 @@ class Service:
         """Czy posiłek jest zamówiony."""
         return self.state == STATE_ORDERED
 
+    @property
+    def ordered_form(self) -> str:
+        """„Zamówiony” w rodzaju zgodnym z nazwą posiłku."""
+        return ORDERED_FORMS.get(self.type, ORDERED_FORM_DEFAULT)
+
     def describe(self) -> str:
-        """Opis zamówionego posiłku."""
-        details = ", ".join(self.dishes) or ORDERED_WITHOUT_MENU.get(
-            self.type, ORDERED_WITHOUT_MENU_DEFAULT
-        )
+        """Pełny opis zamówionego posiłku."""
+        details = ", ".join(self.dishes) or f"{self.ordered_form}, {TEXT_WITHOUT_MENU}"
         return f"{self.name}: {details}"
 
     def as_dict(self) -> dict[str, Any]:
@@ -123,16 +125,26 @@ def _parse_service(raw: dict[str, Any]) -> Service:
     )
 
 
-def describe_day(services: tuple[Service, ...]) -> str:
-    """Stan sensora: co dziecko zje danego dnia."""
+def summarize_day(services: tuple[Service, ...]) -> str:
+    """Krótki stan sensora; dania są w atrybutach."""
     if not services:
         return TEXT_NO_MEALS
-    text = " • ".join(service.describe() for service in services if service.ordered)
-    if not text:
+    ordered = [service for service in services if service.ordered]
+    if not ordered:
         return TEXT_NOT_ORDERED
-    if len(text) > MAX_STATE_LENGTH:
-        return text[: MAX_STATE_LENGTH - 1].rstrip() + "…"
-    return text
+    if len(ordered) == 1:
+        text = f"{ordered[0].name} {ordered[0].ordered_form}"
+    else:
+        text = "Zamówione: " + ", ".join(service.name.lower() for service in ordered)
+    if not any(service.dishes for service in ordered):
+        text += f", {TEXT_WITHOUT_MENU}"
+    return text[:MAX_STATE_LENGTH]
+
+
+def describe_day(services: tuple[Service, ...]) -> str:
+    """Pełny opis dnia jednym zdaniem, np. do komunikatu głosowego."""
+    ordered = [service.describe() for service in services if service.ordered]
+    return " • ".join(ordered) or summarize_day(services)
 
 
 def day_attributes(day: date, services: tuple[Service, ...]) -> dict[str, Any]:
@@ -147,6 +159,7 @@ def day_attributes(day: date, services: tuple[Service, ...]) -> dict[str, Any]:
     return {
         "data": day.isoformat(),
         "status": status,
+        "opis": describe_day(services),
         "posilki": [service.as_dict() for service in ordered],
         "jadlospis": [service.as_dict() for service in services],
     }
