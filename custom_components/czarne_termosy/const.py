@@ -1,4 +1,4 @@
-"""Stałe integracji czarneTermosy."""
+"""Stałe integracji Czarne Termosy."""
 
 from datetime import timedelta
 

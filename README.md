@@ -1,4 +1,4 @@
-# czarneTermosy
+# Czarne Termosy
 
 Integracja Home Assistant z serwisem [Czarne Termosy](https://termosy.dziub.io). Pokazuje, co każde z Twoich dzieci je w poszczególne dni bieżącego tygodnia.
 
@@ -9,8 +9,8 @@ Projekt nieoficjalny, niezwiązany z operatorem serwisu. Integracja tylko odczyt
 Wymaga Home Assistant 2026.10 lub nowszego.
 
 1. Otwórz Marketplace (dawniej HACS) i dodaj adres tego repozytorium jako własne, kategoria **Integration**.
-2. Zainstaluj **czarneTermosy** i uruchom ponownie Home Assistanta.
-3. Ustawienia → Urządzenia i usługi → Dodaj integrację → **czarneTermosy**.
+2. Zainstaluj **Czarne Termosy** i uruchom ponownie Home Assistanta.
+3. Ustawienia → Urządzenia i usługi → Dodaj integrację → **Czarne Termosy**.
 4. Podaj e-mail i hasło konta rodzica.
 
 Drugie konto rodzica dodasz tak samo, jako kolejny wpis.

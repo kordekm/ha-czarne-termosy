@@ -1,6 +1,6 @@
 {
   "domain": "czarne_termosy",
-  "name": "czarneTermosy",
+  "name": "Czarne Termosy",
   "codeowners": ["@kordekm"],
   "config_flow": true,
   "documentation": "https://github.com/kordekm/ha-czarne-termosy",
@@ -8,5 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/kordekm/ha-czarne-termosy/issues",
   "requirements": [],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

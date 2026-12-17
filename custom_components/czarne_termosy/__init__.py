@@ -1,4 +1,4 @@
-"""Integracja czarneTermosy: posiłki dzieci z serwisu Czarne Termosy."""
+"""Integracja Czarne Termosy: posiłki dzieci z serwisu Czarne Termosy."""
 
 from __future__ import annotations
 
